@@ -8,7 +8,6 @@ import Develop from "./develop/Develop.jsx";
 import About from "./about/About.jsx";
 import Contact from "./contact/Contact.jsx";
 import Discuss from "./discuss/Discuss.jsx";
-import NotFound from "./404/NotFound.jsx";
 
 createRoot(document.getElementById('root')).render(
     <StrictMode>
@@ -21,7 +20,6 @@ createRoot(document.getElementById('root')).render(
             <Route path = "/about" element = {<About />} />
             <Route path = "/contact" element = {<Contact />} />
             <Route path = "discuss" element={<Discuss/>} />
-            <Route path = "*" element = {<NotFound />} />
         </Routes>
     </BrowserRouter>
     </StrictMode>
