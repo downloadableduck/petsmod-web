@@ -2,6 +2,7 @@ import {useEffect, useState} from 'react'
 import './App.css'
 import Navbar from "./Navbar.jsx";
 import github from "./assets/github.png"
+import {Link} from "react-router-dom";
 
 function App() {
   const [count, setCount] = useState(0);
@@ -26,14 +27,14 @@ function App() {
         </div>
             <div id = "boxcontainer">
                 <div className="box" id = "discuss">View source code, make suggestions, contribute to the project, and chat with other community members
-                    <a href = "/discuss" className="internalbox">Discuss</a>
+                    <Link to = "/discuss" className="internalbox">Discuss</Link>
                 </div>
                 <div className="box" id = "download">Download Pets Mod for your appropriate Minecraft version
-                        <a href = "/download" className="internalbox">
-                            Download</a>
+                        <Link to = "/download" className="internalbox">
+                            Download</Link>
                 </div>
                 <div className="box" id = "develop">Develop your own Pets Mod add-on and add your own pets to the game
-                    <a href = " /develop" className="internalbox">Develop</a>
+                    <Link to = " /develop" className="internalbox">Develop</Link>
                 </div>
             </div>
         <h1 id = "learn-more">Want to learn more?</h1>

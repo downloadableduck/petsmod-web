@@ -4,6 +4,7 @@ import './Navbar.css'
 import github from "./assets/github.png";
 import modrinth from "./assets/modrinth.png"
 import curseforge from "./assets/curseforge.png"
+import {Link} from "react-router-dom";
 
 function Navbar() {
     const [count, setCount] = useState(0)
@@ -48,11 +49,11 @@ function Navbar() {
                 <a href = "/" id = "home">
                     <img src={petsmodLogo} alt="Home" width = "64" height = "64"></img>
                 </a>
-                <a href = "/download">Download</a>
-                <a href = "/develop">Develop</a>
-                <a href = "/discuss">Discuss</a>
-                <a href = "/about">About</a>
-                <a href = "/contact">Contact</a>
+                <Link to = "/download">Download</Link>
+                <Link to = "/develop">Develop</Link>
+                <Link to = "/discuss">Discuss</Link>
+                <Link to = "/about">About</Link>
+                <Link to = "/contact">Contact</Link>
             </div>
         </>
     )
