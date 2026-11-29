@@ -34,7 +34,7 @@ function App() {
                             Download</Link>
                 </div>
                 <div className="box" id = "develop">Develop your own Pets Mod add-on and add your own pets to the game
-                    <Link to = " /develop" className="internalbox">Develop</Link>
+                    <Link to = "/develop" className="internalbox">Develop</Link>
                 </div>
             </div>
         <h1 id = "learn-more">Want to learn more?</h1>
