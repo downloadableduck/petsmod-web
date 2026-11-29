@@ -1,0 +1,9 @@
+h2 {
+    text-align: center;
+}
+
+#about p {
+    padding-left: 50vh;
+    padding-right: 50vh;
+    font-weight: normal;
+}

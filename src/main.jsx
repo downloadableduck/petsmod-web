@@ -4,6 +4,10 @@ import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import './index.css'
 import App from './App.jsx'
 import Download from "./download/Download.jsx";
+import Develop from "./develop/Develop.jsx";
+import About from "./about/About.jsx";
+import Contact from "./contact/Contact.jsx";
+import Discuss from "./discuss/Discuss.jsx";
 
 createRoot(document.getElementById('root')).render(
     <StrictMode>
@@ -11,6 +15,10 @@ createRoot(document.getElementById('root')).render(
         <Routes>
             <Route path="/" element={<App />} />
             <Route path="/download" element={<Download />} />
+            <Route path = "/develop" element = {<Develop />} />
+            <Route path = "/about" element = {<About />} />
+            <Route path = "/contact" element = {<Contact />} />
+            <Route path = "discuss" element={<Discuss/>} />
         </Routes>
     </BrowserRouter>
     </StrictMode>

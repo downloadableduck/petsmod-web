@@ -10,7 +10,7 @@
     font-family: Hack, serif;
 }
 
-.dropdowns, #download-button {
+.dropdowns, .download-button {
     transition: transform 0.2s ease, background-color 0.2s ease;
 }
 
@@ -22,7 +22,23 @@
     margin-left: 45%;
 }
 
-#download-button {
+#addon-dropdown {
+    margin-left: 32%;
+  }
+
+#addon-version-dropdown {
+    margin-left: 44%;
+}
+
+#addon-modloader-dropdown {
+    margin-left: 52%;
+}
+
+#download-button2 {
+    margin-left: 60%;
+}
+
+.download-button {
     font-family: Hack, serif;
     position: absolute;
     margin-left: 58%;
@@ -34,16 +50,25 @@
     transition: transform 0.2s ease, background-color 0.2s ease;
 }
 
-.dropdowns:hover, #download-button:hover {
+.dropdowns:hover, .download-button:hover {
     cursor: pointer;
     transform: scale(1.05);
 }
 
-#download-button:hover {
+.download-button:hover {
     background-color: yellowgreen;
     color: black;
 }
 
 #further {
-    line-height: 500%;
+    margin-top: 5%;
+}
+
+#download-addons {
+    display: flex;
+    font-weight: normal;
+    font-family: Arial, serif;
+    font-size: 18px; !important;
+    justify-content: center;
+    text-align: center;
 }

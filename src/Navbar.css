@@ -1,15 +1,28 @@
 #navbar {
+    background-color: black;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    right: 0;
     display: flex;
     flex-direction: row;
     align-items: center;
-    justify-content: right;
     border-width: 2px;
     border-style: solid;
+    justify-content: right;
     color: darkslategray;
     padding: 20px 2rem;
     gap: 2rem;
     font-family: Hack, serif;
     font-size: 24px;
+    z-index: 10;
+}
+
+#fakenavbar {
+    width: 100%;
+    top: 0;
+    padding: 50px 2rem;
+    gap: 2rem;
 }
 
 .nav-links {
@@ -19,6 +32,73 @@
     margin-bottom: 10px;
 }
 
-.home {
-    justify-content: left;
+#hamburger {
+    margin-right: 53%;
+    scale: 2;
+    transition: transform 0.2s ease, color 0.2s ease;
+}
+
+#hamburger:hover {
+    color: white;
+    transform: scale(1.2);
+}
+
+#sidebar {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    padding: 20px;
+    width: 40vh;
+    height: 100vh;
+    border: 2px solid darkslategray;
+    transition: transform 0.2s, opacity 0.2s linear;
+    transform: translateX(-100%);
+    opacity: 0;
+    z-index: 10;
+}
+
+#sidebar.open {
+    transform: translateX(0);
+    opacity: 1;
+    background-color: black;
+}
+
+.icons {
+    padding: 16px;
+    transition: transform 0.2s, opacity 0.2s linear;
+}
+
+.icons:hover {
+    transform: scale(1.1);
+}
+
+.navbar-buttons {
+    display: flex;
+    align-items: center;
+}
+
+#other-buttons {
+    display: flex;
+    box-sizing: border-box;
+    margin-top: 50vh;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    border-top: 2px solid darkslategray;
+    font-size: 200%;
+    padding: 5%;
+}
+
+#sources, #donate {
+    color: #9CA3AFFF;
+    text-decoration: none;
+}
+
+.other-buttons {
+    transition: transform 0.2s, color 0.2s ease;
+}
+
+.other-buttons:hover {
+    transform: scale(1.2);
+    color: white;
 }

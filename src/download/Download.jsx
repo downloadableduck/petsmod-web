@@ -4,14 +4,18 @@ import Navbar from "../Navbar.jsx";
 
 function Download() {
     const [versions, setVersions] = useState([]);
-    const [selectedVersion, setSelectedVersion] = useState(0);
+    const [selectedVersion, setSelectedVersion] = useState("26.3");
     const [modloaders, setModloaders] = useState([]);
-    const [selectedModloader, setSelectedModloader] = useState(0);
-
-    useEffect(() => {
-
-        async function getVersions() {
-            const response = await fetch("https://api.modrinth.com/v2/project/pets-mod");
+    const [selectedModloader, setSelectedModloader] = useState("fabric");
+    const [selectedAddon, setSelectedAddon] = useState("pets-natural");
+    const [addonVersions, setAddonVersions] = useState([]);
+    const [addonModloaders, setAddonModloaders] = useState([]);
+    const [selectedAddonVersion, setSelectedAddonVersion] = useState("26.3");
+    const [selectedAddonModloader, setSelectedAddonModloader] = useState("fabric");
+        /**bl = whether to load an addon
+         * string = addon project id*/
+        async function getVersions(bl, string) {
+            const response = await fetch("https://api.modrinth.com/v2/project/" + string);
             const data = await response.json();
             const versionsWithoutSnapshots = data.game_versions.filter(version => !version.toLowerCase().includes("snapshot") && !version.toLowerCase().includes("pre") && !version.toLowerCase().includes("rc"));
             versionsWithoutSnapshots.sort((a, b) => {
@@ -19,38 +23,46 @@ function Download() {
                 const bIsBad = /^(a|b|c|inf)/i.test(b);
                 if (aIsBad && !bIsBad) return 1;
                 if (!aIsBad && bIsBad) return -1;
-                return b.localeCompare(a, undefined, { numeric: true, sensitivity: 'base' });
+                return b.localeCompare(a, undefined, {numeric: true, sensitivity: 'base'});
             });
-            setVersions(versionsWithoutSnapshots);
+            if (!bl) {
+                setVersions(versionsWithoutSnapshots);
+            } else {
+                setAddonVersions(versionsWithoutSnapshots);
+            }
             return versionsWithoutSnapshots;
         }
 
-        getVersions();
-    }, []);
 
-    useEffect(() => {
-
-        async function getModloaders() {
-            const response = await fetch("https://api.modrinth.com/v2/project/pets-mod");
+        async function getModloaders(bl, string) {
+            const response = await fetch("https://api.modrinth.com/v2/project/" + string);
             const data = await response.json();
-            setModloaders((data.loaders));
+            if (!bl) {
+                setModloaders(data.loaders);
+            } else {
+                setAddonModloaders(data.loaders)
+            }
             return (data.loaders);
         }
 
-        getModloaders();
-    }, []);
+    useEffect(() => {
+        getVersions(false, "pets-mod");
+        getVersions(true, "pets-natural")
+        getModloaders(false, "pets-mod");
+        getModloaders(true, "pets-natural")
+    }, [])
 
-    const download = async () => {
+    const download = async (string) => {
         const params = new URLSearchParams({
                 game_versions: JSON.stringify([selectedVersion]),
                 loaders: JSON.stringify([selectedModloader]),
             })
-        const response = await fetch(`https://api.modrinth.com/v2/project/pets-mod/version?${params.toString()}`);
+        const response = await fetch(`https://api.modrinth.com/v2/project/` + string + `/version?${params.toString()}`);
         const versions = await response.json();
         if (versions.length > 0) {
             window.location.href = versions[0].files[0].url;
         } else {
-            alert("No Pets Mod build found for Minecraft version " + selectedVersion + " and modloader " + selectedModloader + "!");
+            alert("No build found for Minecraft version " + selectedVersion + " and modloader " + selectedModloader + "!");
         }
     }
 
@@ -69,9 +81,37 @@ function Download() {
                     <option key={loader} value={loader}>{loader}</option>
                 ))}
             </select>
-                <button onClick = {download} id = "download-button">Download</button>
+                <button onClick = {() => download("pets-mod")} id = "download-button" className="download-button">Download</button>
             <h1 id = "further">Want to take it further?</h1>
-            </>
+            <p id = "download-addons">Download official add-ons!</p>
+            <select id = "addon-dropdown" className="dropdowns" onChange={(e) => {
+                setSelectedAddon(e.target.value)
+                getModloaders(true, e.target.value)
+                getVersions(true, e.target.value)
+            }}>
+                <option key = "pets-natural" value = "pets-natural">pets-natural</option>
+                <option key = "pets-earth" value = "pets-earth">pets-earth</option>
+                <option key = "cobblepets" value = "cobblepets">cobblepets</option>
+                <option key = "dungeon-pets" value = "dungeon-pets">dungeon-pets</option>
+            </select>
+            <select id = "addon-modloader-dropdown" value = {selectedAddonModloader} onChange = {(e) => {
+                setSelectedAddonModloader(e.target.value)
+                getModloaders(true, e.target.value)
+                getVersions(true, e.target.value)
+            }} className="dropdowns">
+                {addonModloaders.map(loader => (
+                    <option key={loader} value={loader}>{loader}</option>
+                ))}
+            </select>
+            <select id = "addon-version-dropdown" value = {selectedAddonVersion} onChange={(e) => {
+                setSelectedAddonVersion(e.target.value)
+            }} className="dropdowns">
+                {addonVersions.map(version => (
+                    <option key={version} value={version}>{version}</option>
+                ))}
+            </select>
+            <button onClick = {() => download(selectedAddon)} id = "download-button2" className="download-button">Download</button>
+        </>
     )
 }
 

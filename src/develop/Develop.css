@@ -1,0 +1,12 @@
+root {
+    display: inline-block;
+    background-color: black; !important;
+}
+
+#warning {
+    color: red;
+}
+
+#warning-text {
+    color: orange;
+}

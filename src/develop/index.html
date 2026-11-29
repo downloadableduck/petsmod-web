@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="English">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, minimal-ui">
+    <title>Need Help?</title>
+    <link type="text/css" rel="stylesheet" href="Develop.css">
+</head>
+<body>
+<article class="markdown-body"><p><em>This guide does not cover how to create and render a custom mob. If you are unsure how to create a custom mob, you can
+    use</em> <a href="https://github.com/downloadableduck/example-entity-template">my custom made guide</a> <em>or
+    the</em> <a href="https://docs.fabricmc.net/develop/entities/first-entity">official Fabric API guide</a>.</p>
+    <h3 id="need-help"><a class="header-link" href="#need-help"></a>Need Help?</h3>
+    <p>I am more familiar with PetsMod&#39;s workings and will likely be able to figure out what you are having trouble with.
+        Please open an issue on <a href="https://github.com/downloadableduck/petsmod/tree/26.1.x">PetsMod&#39;s GitHub</a>.</p>
+    <h1 id="creating-an-add-on-for-petsmod"><a class="header-link" href="#creating-an-add-on-for-petsmod"></a>Creating an Add-On for PetsMod</h1>
+    <p>PetsMod is a Minecraft mod developed by downloadableduck and the pets team. This mod brings custom, client-sided pets
+        into your game that will follow you around and interact with you. As of 0.7.4, PetsMod supports user-made addons, which
+        allow new custom pets to exist.</p>
+    <p>&quot;Add-Ons&quot; refers to a <em>coded</em> project. For creating PetsMod resourcepacks, please see the section on custom
+        resourcepacks.</p>
+    <h2 id="setting-up-your-development-environment"><a class="header-link" href="#setting-up-your-development-environment"></a>Setting Up Your Development Environment</h2>
+    <p>Your project will need to have PetsMod and all of it&#39;s dependencies installed. Add these lines to your build.gradle:</p>
+    <pre class="hljs"><code>repositories {
+    maven { url <span class="hljs-string">&quot;https://maven.shedaniel.me/&quot;</span> }
+    maven { url <span class="hljs-string">&quot;https://maven.terraformersmc.com/&quot;</span> }
+    maven { url <span class="hljs-string">&quot;https://maven.isxander.dev/releases&quot;</span> }
+    maven { url <span class="hljs-string">&quot;https://api.modrinth.com/maven&quot;</span> }
+}</code></pre><pre class="hljs"><code>dependencies {
+    implementation <span class="hljs-string">&quot;net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}&quot;</span>
+    implementation(<span class="hljs-string">&quot;com.terraformersmc:modmenu:${project.modmenu_version}&quot;</span>)
+    implementation <span class="hljs-string">&quot;maven.modrinth:pets-mod:${project.petsmod_version}&quot;</span>
+    <span class="hljs-comment">//add the sources jar as well</span>
+    implementation <span class="hljs-string">&quot;maven.modrinth:pets-mod:${project.petsmod_version}:sources&quot;</span>
+}</code></pre><p>Now you will have to add the versions to your gradle.properties. The latest mod versions as of Minecraft 26.1.2 are
+        available below:</p>
+    <pre class="hljs"><code><span class="hljs-attr">fabric_api_version</span>=<span class="hljs-string">0.161.0+26.3</span>
+<span class="hljs-attr">modmenu_version</span>=<span class="hljs-string">20.0.3</span>
+<span class="hljs-attr">petsmod_version</span>=<span class="hljs-string">0.8.6</span></code></pre><p>Here are some quick links to each mod&#39;s version page:</p>
+    <p><a href="https://modrinth.com/mod/fabric-api/versions">Fabric API</a>
+        <br>
+        <a href="https://modrinth.com/mod/modmenu/versions">ModMenu</a>
+        <br>
+        <a href="https://modrinth.com/mod/yacl/versions">YetAnotherConfigLib</a>
+        <br>
+        <a href="https://modrinth.com/mod/pets-mod/versions">PetsMod</a>
+        <br>
+        <a href="https://modrinth.com/mod/cloth-config/versions">Cloth Config</a></p>
+    <p>Additionally, make sure to depend on PetsMod <code>0.8.6</code> or greater in your <code>fabric.mod.json</code>.</p>
+    <p><code>src/main/resources/fabric.mod.json</code></p>
+    <pre class="hljs"><code><span class="hljs-string">&quot;depends&quot;</span>: {
+<span class="hljs-attr">&quot;pets-mod&quot;</span>: <span class="hljs-string">&quot;&gt;=0.8.6&quot;</span>
+}</code></pre><p>Now that we&#39;ve added our libraries, let&#39;s get started!</p>
+    <h2 id="introduction-to-petsmod"><a class="header-link" href="#introduction-to-petsmod"></a>Introduction to PetsMod</h2>
+    <p>This is an introduction to how PetsMod works internally and a couple of it&#39;s main classes. Please do not skip this part
+        as this information may help you along the way.</p>
+    <p>Most of the activity inside of PetsMod is defined by its config (defined in <code>Central.class</code>). For example, when the user
+        switches their active pet, the config&#39;s active pet gets changed, and as a result, the game despawns the current pet and
+        summons the new one. When the user changes what skin their pet is using, the specific value in the config that holds
+        that pet&#39;s skin is changed.</p>
+    <p>Please note that the config is stored in the <code>client</code> package, and is thus inaccessible from the <code>main</code> package.</p>
+    <p>The pets inside of PetsMod require custom movement and packet logic in order to function even when on a server. All of
+        these methods are found in the main pet files: AbstractPet, FlyingPet, and GroundPet. Namely, the <code>tick()</code> and
+        <code>getAddEntityPacket()</code> methods.</p>
+    <p>Finally, a lot of helper methods for summoning, despawning, and managing pets are available in <code>Utils.class</code>. Make sure
+        to check it out for a better understanding of how everything works.</p>
+    <p>Without further ado, let&#39;s get started!</p>
+    <h3 id="giving-your-entity-custom-logic"><a class="header-link" href="#giving-your-entity-custom-logic"></a>Giving Your Entity Custom Logic</h3>
+    <p>In order to give your custom entity the logic it requires, take your entity class and make it extend <code>FlyingPet</code> or
+        <code>GroundPet</code>, depending on whether it can fly or not. You will need to override the following methods:</p>
+    <p><code>src/main/java/com/jeff/pets/CustomEntity.java</code></p>
+    <pre class="hljs"><code>    <span class="hljs-comment">/**This method is used to determine how far
+ * the entity should be when it
+ * stops moving towards the player.
+ */</span>
+<span class="hljs-function"><span class="hljs-keyword">protected</span> <span class="hljs-keyword">int</span> <span class="hljs-title">stopDistance</span><span class="hljs-params">()</span> </span>{
+
+}
+
+<span class="hljs-comment">/**Used to define how high the hearts that appear when
+ * you right-click on a pet will be.
+ * Zero means it would appear right in the middle of
+ * the entity&#x27;s hitbox. One would make it appear a block
+ * above the entity.*/</span>
+<span class="hljs-function"><span class="hljs-keyword">protected</span> <span class="hljs-keyword">float</span> <span class="hljs-title">heartHeight</span><span class="hljs-params">()</span> </span>{
+
+}
+
+<span class="hljs-comment">/**Used to define the entity&#x27;s default ambient sound..*/</span>
+<span class="hljs-function"><span class="hljs-keyword">protected</span> SoundEvent <span class="hljs-title">getAmbientSound</span><span class="hljs-params">()</span> </span>{
+
+}</code></pre><blockquote>
+        <p>Note: The <code>SoundEvents</code> class has a large number of static fields that can be used in <code>getAmbientSound()</code>.</p>
+    </blockquote>
+    <p>There, it now has custom logic and will function on any server. Let&#39;s dive over to our rendering class real quick:</p>
+    <p><code>src/client/com/jeff/pets/CustomEntityRenderer.java</code></p>
+    <pre class="hljs"><code><span class="hljs-keyword">public</span> <span class="hljs-class"><span class="hljs-keyword">class</span> <span class="hljs-title">CustomEntityRenderer</span> <span class="hljs-keyword">extends</span> <span class="hljs-title">MobRenderer</span>&lt;<span class="hljs-title">CustomEntity</span>, <span class="hljs-title">GhastRenderState</span>, <span class="hljs-title">GhastModel</span>&gt; </span>{
+
+    <span class="hljs-keyword">public</span> <span class="hljs-keyword">static</span> <span class="hljs-keyword">final</span> ModelLayerLocation CUSTOM_ENTITY_LOCATION = <span class="hljs-keyword">new</span> ModelLayerLocation(Identifier.fromNamespaceAndPath(MOD_ID, <span class="hljs-string">&quot;custom_entity&quot;</span>), <span class="hljs-string">&quot;main&quot;</span>);
+
+    <span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-title">CustomEntityRenderer</span><span class="hljs-params">(EntityRendererProvider.Context context)</span> </span>{
+        <span class="hljs-keyword">super</span>(context, <span class="hljs-keyword">new</span> GhastModel(context.bakeLayer(CUSTOM_ENTITY_LOCATION)), <span class="hljs-number">0.75f</span>);
+    }
+
+    <span class="hljs-meta">@Override</span>
+    <span class="hljs-keyword">public</span> <span class="hljs-meta">@NotNull</span> <span class="hljs-function">Identifier <span class="hljs-title">getTextureLocation</span><span class="hljs-params">(<span class="hljs-meta">@NotNull</span> GhastRenderState state)</span> </span>{
+        <span class="hljs-keyword">return</span> Identifier.withDefaultNamespace(<span class="hljs-string">&quot;textures/entity/ghast/ghast.png&quot;</span>);
+    }
+
+    <span class="hljs-meta">@Override</span>
+    <span class="hljs-keyword">public</span> <span class="hljs-meta">@NotNull</span> <span class="hljs-function">GhastRenderState <span class="hljs-title">createRenderState</span><span class="hljs-params">()</span> </span>{
+        <span class="hljs-keyword">return</span> <span class="hljs-keyword">new</span> GhastRenderState();
+    }
+}</code></pre><p>Real quick, go ahead and change <code>extends MobRenderer</code> to <code>extends PetRenderer</code>. This gives it the logic that will flip
+        it upside down if the entities&#39; name is <strong>Dinnerbone</strong> or <strong>Grumm</strong>.</p>
+    <p><code>src/client/com/jeff/pets/CustomEntityRenderer.java</code></p>
+    <pre class="hljs"><code><span class="hljs-keyword">public</span> <span class="hljs-class"><span class="hljs-keyword">class</span> <span class="hljs-title">CustomEntityRenderer</span> <span class="hljs-keyword">extends</span> <span class="hljs-title">PetRenderer</span>&lt;<span class="hljs-title">CustomEntity</span>, <span class="hljs-title">GhastRenderState</span>, <span class="hljs-title">GhastModel</span>&gt; </span>{
+
+    <span class="hljs-keyword">public</span> <span class="hljs-keyword">static</span> <span class="hljs-keyword">final</span> ModelLayerLocation CUSTOM_ENTITY_LOCATION = <span class="hljs-keyword">new</span> ModelLayerLocation(Identifier.fromNamespaceAndPath(MOD_ID, <span class="hljs-string">&quot;custom_entity&quot;</span>), <span class="hljs-string">&quot;main&quot;</span>);
+
+    <span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-title">CustomEntityRenderer</span><span class="hljs-params">(EntityRendererProvider.Context context)</span> </span>{
+        <span class="hljs-keyword">super</span>(context, <span class="hljs-keyword">new</span> GhastModel(context.bakeLayer(CUSTOM_ENTITY_LOCATION)), <span class="hljs-number">0.75f</span>);
+    }
+
+    <span class="hljs-meta">@Override</span>
+    <span class="hljs-keyword">public</span> <span class="hljs-meta">@NotNull</span> <span class="hljs-function">Identifier <span class="hljs-title">getTextureLocation</span><span class="hljs-params">(<span class="hljs-meta">@NotNull</span> GhastRenderState state)</span> </span>{
+        <span class="hljs-keyword">return</span> Identifier.withDefaultNamespace(<span class="hljs-string">&quot;textures/entity/ghast/ghast.png&quot;</span>);
+    }
+
+    <span class="hljs-meta">@Override</span>
+    <span class="hljs-keyword">public</span> <span class="hljs-meta">@NotNull</span> <span class="hljs-function">GhastRenderState <span class="hljs-title">createRenderState</span><span class="hljs-params">()</span> </span>{
+        <span class="hljs-keyword">return</span> <span class="hljs-keyword">new</span> GhastRenderState();
+    }
+}</code></pre><p>Great, now it has built-in logic and custom rendering mechanics. Now, let&#39;s get started with actually adding the pet
+        into PetsMod!</p>
+    <h3 id="adding-the-pet"><a class="header-link" href="#adding-the-pet"></a>Adding the Pet</h3>
+    <p>Adding the pet is quite easy as of 0.8.6. Locate your client initializer class (the one that implements
+        <code>ClientModInitializer</code>) and add these fields to your class:</p>
+    <pre class="hljs"><code>    <span class="hljs-keyword">public</span> <span class="hljs-keyword">static</span> <span class="hljs-keyword">final</span> PetsModAddons ADDON = PetsModAddons.registerAddon(MOD_ID);
+<span class="hljs-keyword">public</span> <span class="hljs-keyword">static</span> String customEntityName = <span class="hljs-string">&quot;&quot;</span>;
+<span class="hljs-keyword">public</span> <span class="hljs-keyword">static</span> String customEntitySkin = <span class="hljs-string">&quot;normal&quot;</span>; <span class="hljs-comment">//optional</span></code></pre><p>Now, in your <code>onInitializeClient</code> method, add this little bit:</p>
+    <pre class="hljs"><code><span class="hljs-keyword">try</span>{
+        ADDON.addPet(ExampleEntityInitializer.EXAMPLE_ENTITY, <span class="hljs-string">&quot;example_entity&quot;</span>,<span class="hljs-keyword">this</span>.getClass().
+
+getDeclaredField(<span class="hljs-string">&quot;customEntityName&quot;</span>),Optional.
+
+empty());
+        }<span class="hljs-keyword">catch</span>(
+NoSuchFieldException e){
+        <span class="hljs-keyword">throw</span> <span class="hljs-keyword">new</span>
+
+RuntimeException(e);
+}</code></pre><p>And if you want to add a skin, you would change Optional.empty() to:</p>
+    <pre class="hljs"><code>Optional.of(<span class="hljs-keyword">new</span> PetSkin(List.of(<span class="hljs-string">&quot;normal&quot;</span>, <span class="hljs-string">&quot;red&quot;</span>), <span class="hljs-keyword">thisgetClass().
+
+getDeclaredField(<span class="hljs-string">&quot;customEntitySkin&quot;</span>)));</span>.
+        </code></pre><p>Customize the strings in List.of() to be the skins that you want for your pet. Good job, you added a pet into Pets Mod!</p>
+</article>
+</body>
+</html>

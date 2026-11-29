@@ -69,14 +69,29 @@ h1 {
   color: black;
 }
 
-#learning-more {
+.right-text {
   display: flex;
+  font-weight: normal;
   font-family: Arial, serif;
-  font-size: 16px; !important;
-  margin-left: 50%;
+  font-size: 16px;
+  margin-left: 45%;
   margin-right: 5%;
   justify-content: right;
   text-align: right;
+  white-space: preserve;
+}
+
+.left-text {
+  white-space: preserve;
+  font-weight: normal;
+  font-family: Arial, serif;
+  font-size: 16px;
+  line-height: 10px;
+  margin-left: 5%;
+  margin-right: 45%;
+  justify-content: left;
+  text-align: left;
+  text-wrap: nowrap;
 }
 
 .box-text {

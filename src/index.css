@@ -49,6 +49,10 @@
   }
 }
 
+body.lightMode {
+  --bg: white;
+}
+
 body {
   margin: 0;
 }
