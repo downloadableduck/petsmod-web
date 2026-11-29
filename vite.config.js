@@ -5,5 +5,6 @@ import { defineConfig } from 'vite'
 export default defineConfig({
   plugins: [react()],
   assetsInclude: ['**/*.html'],
-  base: "/petsmod-web/"
+  //remove the line below if the redirects stop working
+  base: '/petsmod-web/'
 })
