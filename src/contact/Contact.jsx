@@ -35,6 +35,7 @@ function Contact() {
 
     return (
         <>
+            <Navbar />
             <div id = "from">
             <p>From: </p>
             <input placeholder={randomFrom()} onChange={(e) => setName(e.target.value)}></input>
