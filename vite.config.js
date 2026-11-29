@@ -6,5 +6,5 @@ export default defineConfig({
   plugins: [react()],
   assetsInclude: ['**/*.html'],
   //remove the line below if the redirects stop working
-  base: '/petsmod-web/'
+  base: '/'
 })
