@@ -13,6 +13,7 @@ createRoot(document.getElementById('root')).render(
     <StrictMode>
     <BrowserRouter>
         <Routes>
+            <base href = "."></base>
             <Route path="/" element={<App />} />
             <Route path="/download" element={<Download />} />
             <Route path = "/develop" element = {<Develop />} />
