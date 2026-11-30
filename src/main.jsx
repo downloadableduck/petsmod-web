@@ -25,5 +25,10 @@ createRoot(document.getElementById('root')).render(
             <Route path = "*" element={<NotFound />} />
         </Routes>
     </BrowserRouter>
+        <HashRouter>
+            <Routes>
+                <Route path = "*" element = {<NotFound />} />
+            </Routes>
+        </HashRouter>
     </StrictMode>
 )
