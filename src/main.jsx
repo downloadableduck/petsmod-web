@@ -12,7 +12,7 @@ import NotFound from "./notfound/NotFound.jsx";
 
 createRoot(document.getElementById('root')).render(
     <StrictMode>
-    <HashRouter>
+    <BrowserRouter>
         <Routes>
             <Route path = "/petsmod-web" element={<App />}/>
             <Route path="/" element={<App />} />
@@ -24,6 +24,6 @@ createRoot(document.getElementById('root')).render(
             <Route path = "/testing" element = {<NotFound/>} />
             <Route path = "*" element={<NotFound />} />
         </Routes>
-    </HashRouter>
+    </BrowserRouter>
     </StrictMode>
 )
