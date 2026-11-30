@@ -22,7 +22,6 @@ createRoot(document.getElementById('root')).render(
             <Route path = "/contact" element = {<Contact />} />
             <Route path = "discuss" element={<Discuss/>} />
             <Route path = "/testing" element = {<NotFound/>} />
-            <Route path = "*" element={<NotFound />} />
         </Routes>
     </BrowserRouter>
         <HashRouter>
