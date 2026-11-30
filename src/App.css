@@ -96,15 +96,3 @@ h1 {
   vertical-align: top;
   margin: 5px;
 }
-
-#duck-gif {
-  display: flex;
-  justify-content: center;
-  justify-items: center;
-  justify-self: center;
-  transition: transform 1.0s ease-in-out;
-}
-
-#duck-gif:hover {
-  transform: rotate(360deg);
-}

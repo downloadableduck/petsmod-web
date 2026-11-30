@@ -1,5 +1,6 @@
 import Navbar from "../Navbar.jsx";
 import duck from "../assets/duck.gif"
+import './NotFound.css'
 
 function NotFound() {
     return (
