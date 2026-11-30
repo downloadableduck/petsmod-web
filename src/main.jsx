@@ -1,6 +1,6 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import {BrowserRouter, Routes, Route, HashRouter} from 'react-router-dom'
 import './index.css'
 import App from './App.jsx'
 import Download from "./download/Download.jsx";
@@ -12,7 +12,7 @@ import NotFound from "./notfound/NotFound.jsx";
 
 createRoot(document.getElementById('root')).render(
     <StrictMode>
-    <BrowserRouter>
+    <HashRouter>
         <Routes>
             <Route path = "/petsmod-web" element={<App />}/>
             <Route path="/" element={<App />} />
@@ -22,7 +22,8 @@ createRoot(document.getElementById('root')).render(
             <Route path = "/contact" element = {<Contact />} />
             <Route path = "discuss" element={<Discuss/>} />
             <Route path = "/testing" element = {<NotFound/>} />
+            <Route path = "*" element={<NotFound />} />
         </Routes>
-    </BrowserRouter>
+    </HashRouter>
     </StrictMode>
 )
