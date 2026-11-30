@@ -52,11 +52,16 @@ function Download() {
         getModloaders(true, "pets-natural")
     }, [])
 
-    const download = async (string) => {
-        const params = new URLSearchParams({
+    const download = async (boolean, string) => {
+        let params = null;
+        if (!boolean) params = new URLSearchParams({
                 game_versions: JSON.stringify([selectedVersion]),
                 loaders: JSON.stringify([selectedModloader]),
             })
+        else params = new URLSearchParams({
+            game_versions: JSON.stringify([selectedAddonVersion]),
+            loaders: JSON.stringify([selectedAddonModloader]),
+        })
         const response = await fetch(`https://api.modrinth.com/v2/project/` + string + `/version?${params.toString()}`);
         const versions = await response.json();
         if (versions.length > 0) {
@@ -71,6 +76,7 @@ function Download() {
             <Navbar />
             <h1>Thank you for downloading Pets Mod</h1>
             <p>Choose a Minecraft version and modloader below.</p>
+            <div className="dropdown-container">
             <select id = "version-dropdown" value = {selectedVersion} className="dropdowns" onChange={(e) => setSelectedVersion(e.target.value)}>
                 {versions.map(version => (
                     <option name ={version} key={version} value={version}>{version}</option>
@@ -81,9 +87,11 @@ function Download() {
                     <option key={loader} value={loader}>{loader}</option>
                 ))}
             </select>
-                <button onClick = {() => download("pets-mod")} id = "download-button" className="download-button">Download</button>
+                <button onClick = {() => download(false, "pets-mod")} id = "download-button" className="download-button">Download</button>
+            </div>
             <h1 id = "further">Want to take it further?</h1>
             <p id = "download-addons">Download official add-ons!</p>
+            <div className="dropdown-container">
             <select id = "addon-dropdown" className="dropdowns" onChange={(e) => {
                 setSelectedAddon(e.target.value)
                 getModloaders(true, e.target.value)
@@ -96,8 +104,8 @@ function Download() {
             </select>
             <select id = "addon-modloader-dropdown" value = {selectedAddonModloader} onChange = {(e) => {
                 setSelectedAddonModloader(e.target.value)
-                getModloaders(true, e.target.value)
-                getVersions(true, e.target.value)
+                getModloaders(true, selectedAddon)
+                getVersions(true, selectedAddon)
             }} className="dropdowns">
                 {addonModloaders.map(loader => (
                     <option key={loader} value={loader}>{loader}</option>
@@ -110,7 +118,8 @@ function Download() {
                     <option key={version} value={version}>{version}</option>
                 ))}
             </select>
-            <button onClick = {() => download(selectedAddon)} id = "download-button2" className="download-button">Download</button>
+            <button onClick = {() => download(true, selectedAddon)} id = "download-button2" className="download-button">Download</button>
+            </div>
         </>
     )
 }

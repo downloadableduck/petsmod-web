@@ -102,3 +102,10 @@
     transform: scale(1.2);
     color: white;
 }
+
+#website-version {
+    display: flex;
+    position: fixed;
+    right: 1%;
+    bottom: 1%;
+}

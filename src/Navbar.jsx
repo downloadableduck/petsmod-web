@@ -5,6 +5,7 @@ import github from "./assets/github.png";
 import modrinth from "./assets/modrinth.png"
 import curseforge from "./assets/curseforge.png"
 import {Link} from "react-router-dom";
+import packageInfo from '../package.json'
 
 function Navbar() {
     const [count, setCount] = useState(0)
@@ -55,6 +56,7 @@ function Navbar() {
                 <Link to = "/about">About</Link>
                 <Link to = "/contact">Contact</Link>
             </div>
+            <div id = "website-version">Pets Mod Web  v{packageInfo.version}</div>
         </>
     )
 }
